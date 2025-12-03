@@ -38,10 +38,26 @@ Run the generator:
   mad-large-fused-moss-ruby-packing-cube
   ```
 
-- **Custom Format (`-f`)**: Specify your own format string. You can use category names (e.g., `size`, `noun`) and numbers (e.g., `3` for a 3-digit random number).
+- **Custom Format (`-f`)**: Specify your own format string.
+  - **Categories**: Use names like `size`, `noun`, `color`.
+  - **Random Numbers**: Use a number (e.g., `3`) to insert that many random digits.
+  - **Custom Text**: Any text that isn't a category or number is treated as a literal string.
   ```bash
-  $ ./correct-horse -f "size-size-material-noun-3"
-  dwarf-long-carbon-twig-043
+  $ ./correct-horse -f "my-noun-is-color-99"
+  my-table-is-blue-99
   ```
 
+## Choosing the Right Password
 
+- **Short (`-s`)**: Ideal for temporary codes, internal device names, or low-risk accounts where typing speed is prioritized over maximum entropy.
+- **Default**: A balanced choice for standard web accounts. Provides high entropy while remaining easy to memorize and type.
+- **Long (`-l`)**: Recommended for master passwords (e.g., password managers), disk encryption keys, or critical infrastructure.
+- **Custom (`-f`)**: Useful for specific site requirements (e.g., "must end in a number") or creating personalized mnemonic structures.
+
+## Security Disclaimer
+
+While this tool generates high-entropy passphrases based on randomized word lists, "strength" is relative to your threat model.
+
+- **Avoid Predictability**: Using static words (literals) in custom formats reduces entropy.
+- **Randomness**: The security relies on the random selection of words.
+- **Usage**: Always evaluate whether the generated password meets the specific security requirements of the system you are securing.
